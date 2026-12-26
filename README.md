@@ -1,5 +1,7 @@
 # Ironridge Haulage
 
+![CI](https://github.com/Taje-P-A-Thomas/ironridge-haulage-wordpress/actions/workflows/ci.yml/badge.svg)
+
 WordPress plugin code for the Ironridge Haulage site.
 
 ## Contents
