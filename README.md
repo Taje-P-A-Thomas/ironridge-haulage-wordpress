@@ -12,4 +12,6 @@ Copy the `ironridge-haulage` folder into `wp-content/plugins/`, then activate **
 
 ## Portfolio polish (mu-plugin)
 
-`mu-plugins/taje-ironridge-polish.php` rewrites the car rental descriptions in original words (no copied encyclopedia text), switches rental prices to Jamaican dollars (J$), seeds two sample shipments so tracking numbers IR-20154 and IR-20231 work, and adds a search description plus a "Concept site" note. Copy it into `wp-content/mu-plugins/`; its one-time changes run on the next page load.
+`mu-plugins/ironridge-polish.php` rewrites the car rental descriptions in original words (no copied encyclopedia text), switches rental prices to Jamaican dollars (J$), seeds two sample shipments so tracking numbers IR-20154 and IR-20231 work, and adds a search description plus a "Concept site" note. Copy it into `wp-content/mu-plugins/`; its one-time changes run on the next page load.
+
+`mu-plugins/ironridge-enhancements.php` turns the old insurance page into a clear "Help & rental cover" page with J$ prices and contact details, shows prices without cents and removes footer social links that went nowhere. Copy it into `wp-content/mu-plugins/`.
