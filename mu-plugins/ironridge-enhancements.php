@@ -6,9 +6,9 @@
  * Author: Taje Thomas
  */
 if (!defined('ABSPATH')) { exit; }
-define('TAJE_SITE_DESC', 'Ironridge Trucking: book haulage with a live price estimate and track every job, or rent an SUV, sedan or pickup in Jamaica. A concept site by Taje Thomas.');
-define('TAJE_SITE_IMG', '');
-define('TAJE_IR_RATE', 157); // J$ per US$, rounded
+defined('TAJE_SITE_DESC') || define('TAJE_SITE_DESC', 'Ironridge Trucking: book haulage with a live price estimate and track every job, or rent an SUV, sedan or pickup in Jamaica. A concept site by Taje Thomas.');
+defined('TAJE_SITE_IMG') || define('TAJE_SITE_IMG', '');
+defined('TAJE_IR_RATE') || define('TAJE_IR_RATE', 157); // J$ per US$, rounded
 
 /* ---- One-time fleet clean-up ---- */
 add_action('init', function () {
