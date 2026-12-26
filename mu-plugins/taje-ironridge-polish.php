@@ -1,0 +1,137 @@
+<?php
+/**
+ * Plugin Name: Ironridge portfolio polish
+ * Description: Original fleet descriptions, rental prices in Jamaican dollars, working sample job references, a search description and a concept-site label. Built by Taje Thomas.
+ * Version: 1.0.0
+ * Author: Taje Thomas
+ */
+if (!defined('ABSPATH')) { exit; }
+define('TAJE_SITE_DESC', 'Ironridge Trucking: book haulage with a live price estimate and track every job, or rent an SUV, sedan or pickup in Jamaica. A concept site by Taje Thomas.');
+define('TAJE_SITE_IMG', '');
+define('TAJE_IR_RATE', 157); // J$ per US$, rounded
+
+/* ---- One-time fleet clean-up ---- */
+add_action('init', function () {
+  global $wpdb;
+  if (get_option('taje_ir_fleet_v1')) { return; }
+  if (!add_option('taje_ir_fleet_v1', 'running', '', 'no')) { return; }
+  $log = [];
+  $t = $wpdb->prefix . 'vikrentcar_';
+  $cols = function ($table) use ($wpdb) {
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) { return []; }
+    return (array) $wpdb->get_col("SHOW COLUMNS FROM `$table`");
+  };
+  // 1. Original descriptions in place of text copied from encyclopedias.
+  $copy = [
+    48 => ['Toyota Harrier', 'Comfortable mid-size SUV with a smooth ride, leather seats and plenty of boot space. A good pick for family trips to the north coast.', 'Five seats, automatic, air conditioning, reversing camera and Bluetooth. Room for four large bags with the rear seats up.'],
+    1  => ['Honda Accord', 'Roomy, quiet sedan for business trips and airport runs, with a big boot and an easy, relaxed drive.', 'Five seats, automatic, dual-zone air conditioning, cruise control and Apple CarPlay. Fits three large suitcases.'],
+    3  => ['Ford F150', 'Full-size pickup for moving furniture, hauling building supplies or towing a small trailer.', 'Five seats in the crew cab, automatic, 5.5 ft bed with tie-down points and a tow hitch. Ideal when a truck is more than you need but a car is not enough.'],
+    47 => ['Honda Fit', 'Small, thrifty hatchback that slips into tight Kingston parking spots and goes a long way on a tank.', 'Five seats, automatic, air conditioning and Bluetooth. The fold-flat Magic Seats turn the back into a surprisingly large load space.'],
+    42 => ['Nissan Tiida', 'Easy-going compact sedan with good fuel economy and a comfortable back seat for longer drives.', 'Five seats, automatic, air conditioning and USB charging. A sensible everyday car for errands and day trips.'],
+    68 => ['Honda Insight', 'Hybrid sedan that saves on fuel in town traffic and stays quiet on the highway.', 'Five seats, automatic hybrid drivetrain, air conditioning, lane-keep assist and Apple CarPlay. One of the most economical cars in our fleet.'],
+    14 => ['Nissan Sunny', 'Simple, reliable sedan at a friendly daily rate, with a roomy cabin for its size.', 'Five seats, automatic, air conditioning and a 490-litre boot. A good budget choice for getting around the island.'],
+    69 => ['Mercedez Benz CLK-320 Convertible', 'Classic two-door convertible for weddings, anniversaries and coastal drives with the roof down.', 'Four seats, automatic, power soft top, leather interior and climate control. Book early for weekends.'],
+  ];
+  $cc = $cols($t . 'cars');
+  if ($cc) {
+    foreach ($copy as $id => $c) {
+      $set = ['info' => '<p>' . $c[1] . '</p><p>' . $c[2] . '</p>'];
+      if (in_array('short_info', $cc, true)) { $set['short_info'] = $c[1]; }
+      $n = $wpdb->update($t . 'cars', $set, ['id' => $id]);
+      $log[] = 'car' . $id . '=' . (int) $n;
+    }
+    // Any other description still carrying citation marks like [3] loses them.
+    $rows = $wpdb->get_results("SELECT id, info FROM `{$t}cars` WHERE info REGEXP '\\\\[[0-9]+\\\\]'");
+    foreach ((array) $rows as $r) { $wpdb->update($t . 'cars', ['info' => preg_replace('/\[\d+\]/', '', $r->info)], ['id' => $r->id]); $log[] = 'cite' . $r->id; }
+  }
+  // 2. Prices to Jamaican dollars, rounded to the nearest J$10.
+  $money = [
+    'dispcost' => ['cost'], 'dispcosthours' => ['cost'], 'hourscharges' => ['cost'], 'optionals' => ['cost', 'maxprice'],
+    'locfees' => ['cost'], 'cars' => ['startfrom'], 'places' => ['ovtime_cost'], 'oohfees' => ['pickcharge', 'dropcharge', 'maxcharge'],
+  ];
+  foreach ($money as $tb => $fields) {
+    $have = $cols($t . $tb);
+    foreach ($fields as $f) {
+      if (in_array($f, $have, true)) {
+        $n = $wpdb->query("UPDATE `{$t}{$tb}` SET `$f` = ROUND(`$f` * " . (int) TAJE_IR_RATE . " / 10) * 10 WHERE `$f` > 0");
+        $log[] = $tb . '.' . $f . '=' . (int) $n;
+      }
+    }
+  }
+  $sc = $cols($t . 'seasons');
+  if (in_array('diffcost', $sc, true) && in_array('val_pcent', $sc, true)) {
+    $n = $wpdb->query("UPDATE `{$t}seasons` SET diffcost = ROUND(diffcost * " . (int) TAJE_IR_RATE . " / 10) * 10 WHERE val_pcent = 1");
+    $log[] = 'seasons=' . (int) $n;
+  }
+  if ($cols($t . 'config')) {
+    $wpdb->query("UPDATE `{$t}config` SET setting = 'JMD' WHERE param IN ('currencyname','currencycodepp')");
+    $wpdb->query("UPDATE `{$t}config` SET setting = 'J$' WHERE param = 'currencysymb'");
+    $wpdb->query("UPDATE `{$t}config` SET setting = '0' WHERE param = 'numdecimals'");
+    $log[] = 'currency=JMD';
+  }
+  // 3. Sample job references shown on the site now open a real tracking timeline.
+  if (post_type_exists('ir_job') || true) {
+    $now = current_time('timestamp');
+    $samples = [
+      'IR-20154' => ['Marcia Brown', 'medium', 'island', 'express', 'Spanish Town', 'Montego Bay', 'at_hub', ['received' => 30, 'picked_up' => 26, 'at_hub' => 20]],
+      'IR-20231' => ['Devon Clarke', 'small', 'near', 'standard', 'Half Way Tree', 'Old Harbour', 'delivered', ['received' => 52, 'picked_up' => 49, 'at_hub' => 47, 'out' => 45, 'delivered' => 44]],
+    ];
+    foreach ($samples as $ref => $s) {
+      $exists = get_posts(['post_type' => 'ir_job', 'post_status' => 'publish', 'numberposts' => 1, 'meta_key' => 'ref', 'meta_value' => $ref, 'fields' => 'ids']);
+      if ($exists) { $log[] = $ref . '=had'; continue; }
+      $id = wp_insert_post(['post_type' => 'ir_job', 'post_status' => 'publish', 'post_title' => $ref . ' · ' . $s[0] . ' (sample)']);
+      if (!$id || is_wp_error($id)) { $log[] = $ref . '=fail'; continue; }
+      $hist = [];
+      foreach ($s[7] as $st => $hrs) { $hist[] = [$st, date('Y-m-d H:i:s', $now - $hrs * 3600)]; }
+      $meta = ['ref' => $ref, 'name' => $s[0], 'phone' => '(555) 010-0142', 'email' => 'sample@ironridge.example', 'size' => $s[1], 'zone' => $s[2], 'speed' => $s[3],
+        'pickup' => $s[4], 'dropoff' => $s[5], 'pickup_date' => date('Y-m-d', $now - 30 * 3600), 'notes' => 'Sample job for the tracking demo.', 'status' => $s[6], 'history' => $hist,
+        'price' => class_exists('Ironridge_Haulage') ? (int) Ironridge_Haulage::quote($s[1], $s[2], $s[3]) : 0];
+      foreach ($meta as $k => $v) { update_post_meta($id, $k, $v); }
+      $log[] = $ref . '=' . $id;
+    }
+  }
+  update_option('taje_ir_fleet_v1', implode(' ', $log), false);
+}, 30);
+
+/* ---- Shared portfolio polish: search description + concept label ---- */
+if (!function_exists('taje_polish_meta')) {
+  function taje_polish_desc() {
+    $d = TAJE_SITE_DESC;
+    if (is_singular() && !is_front_page()) {
+      $p = get_queried_object();
+      $t = '';
+      if ($p && !empty($p->post_excerpt)) { $t = $p->post_excerpt; }
+      elseif ($p && !empty($p->post_content)) { $t = $p->post_content; }
+      $t = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags(strip_shortcodes($t))));
+      if (strlen($t) > 60) { $d = wp_html_excerpt($t, 155, '…'); }
+    }
+    return $d;
+  }
+  function taje_polish_meta() {
+    if (is_admin()) { return; }
+    $d = esc_attr(taje_polish_desc());
+    $title = esc_attr(wp_get_document_title());
+    echo "\n<meta name=\"description\" content=\"{$d}\">\n";
+    echo "<meta property=\"og:title\" content=\"{$title}\">\n<meta property=\"og:description\" content=\"{$d}\">\n";
+    echo '<meta property="og:type" content="website">' . "\n" . '<meta property="og:site_name" content="' . esc_attr(get_bloginfo('name')) . "\">\n";
+    if (TAJE_SITE_IMG) { echo '<meta property="og:image" content="' . esc_url(home_url(TAJE_SITE_IMG)) . "\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n"; }
+  }
+  add_action('wp_head', 'taje_polish_meta', 1);
+
+  function taje_polish_label() {
+    if (is_admin()) { return; }
+    echo '<div class="taje-concept-note" role="note"><span>Concept site</span> designed and built by Taje Thomas as a portfolio piece. Names, prices and orders are samples; nothing here is a real business or takes real payments.</div>';
+    echo '<style>.taje-concept-note{background:#14141a;color:#ececf1;font:500 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:12px 16px;margin:0}.taje-concept-note span{display:inline-block;background:#ececf1;color:#14141a;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:6px}</style>';
+    // Dropdown parents that link to "#": point them at their first sub-page so tapping them goes somewhere.
+    echo '<script>document.querySelectorAll(\'li.menu-item-has-children > a[href="#"]\').forEach(function(a){var s=a.parentNode.querySelector(".sub-menu a[href]:not([href=\\"#\\"])");if(s){a.setAttribute("href",s.getAttribute("href"));}});</script>';
+  }
+  add_action('wp_footer', 'taje_polish_label', 99);
+
+  // Status of the one-time clean-ups (counts only), for checking the changes went through.
+  add_action('template_redirect', function () {
+    if (!isset($_GET['taje_polish_report'])) { return; }
+    global $wpdb;
+    $rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'taje\\_%\\_v1'", ARRAY_A);
+    wp_send_json(['site' => get_bloginfo('name'), 'polish' => '1.0.0', 'runs' => $rows]);
+  });
+}
