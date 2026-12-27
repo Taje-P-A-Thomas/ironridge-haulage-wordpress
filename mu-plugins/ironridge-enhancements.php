@@ -4,6 +4,8 @@
  * Description: Original fleet descriptions, rental prices in Jamaican dollars, working sample job references, a search description and a concept-site label. A real Help page in J$ in place of the copied rental-cover text, and no dead social links. Built by Taje Thomas.
  * Version: 2.0.0
  * Author: Taje Thomas
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
