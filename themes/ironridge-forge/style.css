@@ -1,0 +1,575 @@
+/*
+Theme Name: Ironridge Forge
+Theme URI: https://ironridge.42web.io
+Author: Taje Thomas
+Author URI: https://ironridge.42web.io
+Description: A bold, standards-compliant industrial theme for Ironridge Trucking & Rentals. Dark charcoal sticky header, steel-blue accents, squared geometry, Poppins / Inter type, dropdown menus, and full support for the Ironridge hub, WooCommerce and GenerateBlocks content.
+Version: 1.0.2
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ironridge-forge
+Tags: custom-logo, featured-images, block-styles, wide-blocks, full-width-template, e-commerce
+*/
+
+:root {
+	--ir-char: #111418;
+	--ir-char-2: #2b3a4a;
+	--ir-steel: #4a6d91;
+	--ir-steel-d: #34495e;
+	--ir-steel-l: #6e8cad;
+	--ir-pale: #eef2f6;
+	--ir-grey: #f5f7fa;
+	--ir-ink: #1f2937;
+	--ir-muted: #5b6776;
+	--ir-line: rgba(17, 20, 24, 0.12);
+	--ir-radius: 10px;
+	--ir-wrap: 1180px;
+}
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	margin: 0;
+	font-family:
+		Inter,
+		system-ui,
+		-apple-system,
+		"Segoe UI",
+		sans-serif;
+	color: var(--ir-ink);
+	background: #fff;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+.site-title {
+	font-family: Poppins, Inter, sans-serif;
+	color: var(--ir-char);
+	line-height: 1.14;
+	letter-spacing: -0.01em;
+	font-weight: 700;
+}
+a {
+	color: var(--ir-steel-d);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+.irf-container {
+	width: 100%;
+	max-width: var(--ir-wrap);
+	margin-inline: auto;
+	padding-inline: 20px;
+}
+
+.skip-link {
+	position: absolute;
+	left: -9999px;
+}
+.skip-link:focus {
+	left: 16px;
+	top: 16px;
+	background: #fff;
+	color: var(--ir-char);
+	padding: 10px 16px;
+	border-radius: 8px;
+	z-index: 1000;
+}
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+/* ---------- header (dark industrial) ---------- */
+.irf-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: var(--ir-char);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.irf-header-inner {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	min-height: 76px;
+}
+.irf-brand-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	text-decoration: none;
+}
+.irf-brand .irf-mark {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+.site-title {
+	font-family: Poppins, sans-serif;
+	font-weight: 800;
+	font-size: 1.4rem;
+	color: #fff;
+	letter-spacing: 0.01em;
+}
+.irf-brand-link:hover .site-title {
+	color: var(--ir-steel-l);
+}
+
+.irf-nav {
+	margin-left: auto;
+}
+.irf-menu {
+	display: flex;
+	align-items: center;
+	gap: 26px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.irf-menu li {
+	position: relative;
+}
+.irf-menu a {
+	color: rgba(255, 255, 255, 0.88);
+	font-weight: 600;
+	font-size: 0.82rem;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: color 0.15s;
+}
+.irf-menu a:hover {
+	color: var(--ir-steel-l);
+}
+.irf-menu .current-menu-item > a {
+	color: var(--ir-steel-l);
+}
+/* parent-of-children caret */
+.irf-menu .menu-item-has-children > a::after {
+	content: "";
+	display: inline-block;
+	width: 0.4em;
+	height: 0.4em;
+	margin-left: 0.5em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-2px) rotate(45deg);
+	opacity: 0.7;
+}
+/* dropdown submenus (white panel on the dark bar) */
+.irf-menu .sub-menu {
+	position: absolute;
+	top: calc(100% + 12px);
+	left: 0;
+	min-width: 210px;
+	background: #fff;
+	border: 1px solid var(--ir-line);
+	border-radius: 12px;
+	box-shadow: 0 18px 40px rgba(17, 20, 24, 0.28);
+	padding: 8px;
+	list-style: none;
+	margin: 0;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(8px);
+	transition:
+		opacity 0.18s,
+		transform 0.18s,
+		visibility 0.18s;
+	z-index: 60;
+}
+.irf-menu li:hover > .sub-menu,
+.irf-menu li:focus-within > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+.irf-menu .sub-menu li {
+	width: 100%;
+}
+.irf-menu .sub-menu a {
+	display: block;
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 500;
+	font-size: 0.92rem;
+	color: var(--ir-ink);
+	padding: 0.6em 0.8em;
+	border-radius: 8px;
+}
+.irf-menu .sub-menu a:hover {
+	background: var(--ir-pale);
+	color: var(--ir-steel-d);
+}
+/* last item = CTA (squared steel button) */
+.irf-menu > li:last-child > a {
+	background: var(--ir-steel);
+	color: #fff;
+	border-radius: 8px;
+	padding: 0.7em 1.3em;
+	box-shadow: 0 8px 20px rgba(74, 109, 145, 0.3);
+	letter-spacing: 0.05em;
+}
+.irf-menu > li:last-child > a:hover {
+	background: var(--ir-steel-l);
+	color: #fff;
+}
+.irf-menu > li:last-child.menu-item-has-children > a::after {
+	display: none;
+}
+
+.irf-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.irf-search-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+.irf-search-toggle:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+.irf-header-cart {
+	color: #fff;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+.irf-search-panel {
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	background: var(--ir-char);
+	padding: 16px 0;
+}
+.irf-search-panel form {
+	display: flex;
+	gap: 10px;
+	max-width: 520px;
+}
+.irf-search-panel input[type="search"] {
+	flex: 1;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 8px;
+	padding: 0.7em 1.1em;
+	font: inherit;
+	background: #fff;
+}
+
+/* mobile toggle */
+.irf-menu-toggle {
+	display: none;
+	margin-left: auto;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	position: relative;
+}
+.irf-menu-toggle span[aria-hidden] {
+	display: block;
+	width: 24px;
+	height: 2px;
+	background: #fff;
+	position: relative;
+	margin: 0 auto;
+	transition: 0.2s;
+}
+.irf-menu-toggle span[aria-hidden]::before,
+.irf-menu-toggle span[aria-hidden]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	width: 24px;
+	height: 2px;
+	background: #fff;
+	transition: 0.2s;
+}
+.irf-menu-toggle span[aria-hidden]::before {
+	top: -7px;
+}
+.irf-menu-toggle span[aria-hidden]::after {
+	top: 7px;
+}
+.irf-menu-toggle[aria-expanded="true"] span[aria-hidden] {
+	background: transparent;
+}
+.irf-menu-toggle[aria-expanded="true"] span[aria-hidden]::before {
+	top: 0;
+	transform: rotate(45deg);
+}
+.irf-menu-toggle[aria-expanded="true"] span[aria-hidden]::after {
+	top: 0;
+	transform: rotate(-45deg);
+}
+
+/* ---------- content ---------- */
+#content {
+	min-height: 40vh;
+}
+.irf-front-main .entry-content > * {
+	margin-top: 0;
+}
+.irf-main {
+	padding: 48px 0;
+}
+.irf-page-hero {
+	background: linear-gradient(135deg, var(--ir-char), var(--ir-char-2));
+	color: #fff;
+	padding: 64px 0 54px;
+	text-align: center;
+}
+.irf-page-hero h1 {
+	color: #fff;
+	font-size: clamp(2rem, 4vw, 3rem);
+	margin: 0;
+}
+.irf-page-body {
+	padding: 48px 0 72px;
+}
+.irf-page-body .irf-container {
+	max-width: 820px;
+}
+.irf-page-body h2 {
+	margin-top: 1.6em;
+}
+.irf-page-body img {
+	border-radius: 10px;
+}
+
+/* generic buttons (mu-plugin also styles these; this is a safe base) */
+.irf-btn,
+.irf-page-body .wp-block-button__link {
+	display: inline-block;
+	background: var(--ir-steel);
+	color: #fff;
+	border-radius: 8px;
+	padding: 0.85em 1.7em;
+	font-weight: 600;
+	text-decoration: none;
+	border: 0;
+	transition:
+		background 0.15s,
+		transform 0.15s;
+}
+.irf-btn:hover {
+	background: var(--ir-steel-d);
+	transform: translateY(-1px);
+	color: #fff;
+}
+
+/* posts / blog */
+.irf-archive-head {
+	background: var(--ir-grey);
+	padding: 48px 0;
+	text-align: center;
+}
+.irf-posts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 28px;
+	padding: 48px 0;
+}
+.irf-post-card {
+	background: #fff;
+	border: 1px solid var(--ir-line);
+	border-radius: var(--ir-radius);
+	overflow: hidden;
+	box-shadow: 0 8px 24px rgba(17, 20, 24, 0.06);
+}
+.irf-post-card .irf-post-body {
+	padding: 22px;
+}
+.irf-post-card h2 {
+	font-size: 1.25rem;
+	margin: 0 0 0.4em;
+}
+.irf-post-card .irf-meta {
+	color: var(--ir-muted);
+	font-size: 0.85rem;
+}
+
+/* ---------- footer (charcoal) ---------- */
+.irf-footer {
+	background: var(--ir-char);
+	color: rgba(255, 255, 255, 0.8);
+	margin-top: 40px;
+}
+.irf-footer a {
+	color: rgba(255, 255, 255, 0.82);
+}
+.irf-footer a:hover {
+	color: #fff;
+}
+.irf-footer-top {
+	display: grid;
+	grid-template-columns: 1.6fr 1fr 1fr;
+	gap: 40px;
+	padding: 56px 20px 40px;
+}
+.irf-footer .irf-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+.irf-footer .site-title,
+.irf-footer .site-title a {
+	color: #fff;
+}
+.irf-footer-tagline {
+	max-width: 320px;
+	margin: 0.2em 0 0;
+	color: rgba(255, 255, 255, 0.72);
+}
+.irf-footer .widget-title {
+	color: #fff;
+	font-size: 1rem;
+	margin: 0 0 14px;
+	font-family: Poppins, sans-serif;
+}
+.irf-footer-menu,
+.irf-pay {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.irf-pay {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.irf-pay li {
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 8px;
+	padding: 0.4em 0.8em;
+	font-size: 0.82rem;
+}
+.irf-footer-bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	padding: 20px;
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- woocommerce base ---------- */
+.irf-woocommerce {
+	padding: 20px 0 60px;
+}
+.woocommerce ul.products li.product {
+	border-radius: var(--ir-radius);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+	.irf-menu-toggle {
+		display: block;
+	}
+	.irf-nav {
+		position: fixed;
+		inset: 76px 0 auto 0;
+		background: var(--ir-char);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		box-shadow: 0 20px 40px rgba(17, 20, 24, 0.4);
+		max-height: 0;
+		overflow: hidden auto;
+		transition: max-height 0.25s;
+		margin: 0;
+	}
+	.irf-nav.is-open {
+		max-height: 82vh;
+	}
+	.irf-menu {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 8px 20px 20px;
+	}
+	.irf-menu a {
+		display: block;
+		padding: 14px 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	}
+	.irf-menu .menu-item-has-children > a::after {
+		float: right;
+	}
+	/* submenus stack inline on mobile */
+	.irf-menu .sub-menu {
+		position: static;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		box-shadow: none;
+		border: 0;
+		padding: 0 0 0 14px;
+		min-width: 0;
+		background: transparent;
+	}
+	.irf-menu .sub-menu a {
+		color: rgba(255, 255, 255, 0.8);
+		padding: 12px 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	}
+	.irf-menu .sub-menu a:hover {
+		background: transparent;
+		color: #fff;
+	}
+	.irf-menu > li:last-child > a {
+		text-align: center;
+		margin-top: 12px;
+		border-bottom: 0;
+	}
+	.irf-header-actions {
+		margin-left: 0;
+	}
+	.irf-footer-top {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+}
+
+/* Hide the brand plugin's duplicate logo emblem (this theme renders its own) */
+.irf-brand .site-title::before,
+.irf-brand-link::before,
+.irf-brand::before,
+.site-title::before,
+.irf-header .site-title::before,
+.irf-header .irf-brand-link::after {
+	content: none !important;
+	display: none !important;
+	background: none !important;
+}
