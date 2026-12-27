@@ -1,5 +1,5 @@
 {
-  "name": "ironridge-forge-theme",
+  "name": "ironridge-forge",
   "version": "1.0.2",
   "private": true,
   "description": "Checks for the theme's JavaScript and CSS (the theme itself needs no build step).",

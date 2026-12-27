@@ -184,7 +184,7 @@ add_action(
 	30
 );
 
-/* ---- Shared portfolio polish: search description + concept label ---- */
+/* ---- Shared portfolio extras: search description + concept label ---- */
 if ( ! function_exists( 'taje_polish_meta' ) ) {
 	function taje_polish_desc() {
 		$d = TAJE_SITE_DESC;
