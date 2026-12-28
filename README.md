@@ -70,6 +70,7 @@ The site runs its own classic theme, **Ironridge Forge** (slug `ironridge-forge`
 **What visitors see on this site**
 
 - **Haulage booking:** the "Job booked" card offers "Pay a 25% booking deposit (test)". The deposit is 25% of the plugin's own estimate (truck, distance and crew), worked out again on the server. A paid deposit is noted on the job in the dashboard.
+- **Car rentals:** after a visitor books a car through VikRentCar, the rental order page offers "Pay with PayPal (test)" for the order total. A paid rental is noted on the VikRentCar order (amount paid and an admin note).
 - If WooCommerce is active on the host, its checkout also gets the "PayPal (test sandbox)" payment method (turn it on under **WooCommerce > Settings > Payments**).
 
 Amounts are always worked out on the server from the site's own records (never taken from the browser). Prices in J$ are charged in US$ at a fixed demo rate, US$1 = J$155, and both amounts are shown. PayPal must report the payment as completed, in US$, for exactly that amount and reference before anything is marked paid, and each PayPal payment can be used only once. If the host can't reach PayPal, the visitor is told so and nothing is marked paid.
@@ -81,7 +82,7 @@ Amounts are always worked out on the server from the site's own records (never t
 3. **Save them.** In WordPress go to **Settings > PayPal test checkout**, paste both and click **Save keys**. The secret is never shown again (the box just says it is saved). Click **Check connection**: "Connected" means this host can reach PayPal; "PayPal couldn't be reached from this host" means the host blocks calls out to PayPal, and the buttons would not work there.
 4. **Test it** with a sandbox buyer (personal) account from **Testing Tools > Sandbox Accounts** on developer.paypal.com. Paid test payments are listed at the bottom of **Settings > PayPal test checkout**.
 
-**Not covered:** vehicle rentals. They run on VikRentCar, a third-party plugin on the host with its own payment options (set up in VikRentCar's own settings), so this plugin adds nothing to them.
+**Car booking fix (Dec 28, 2026):** the car pages showed "Select the Dates for Pick Up and Drop Off" with no form under it. VikRentCar's settings table held two copies of 57 settings (identical values), and VikRentCar treats rentals as switched off unless it finds exactly one "Rentals Enabled" row. The extra copies were removed (the full table was first copied to `wp_vikrentcar_config_backup_20261228`), so the pickup and drop-off form and **Book Now** are back.
 
 ## Checks
 
