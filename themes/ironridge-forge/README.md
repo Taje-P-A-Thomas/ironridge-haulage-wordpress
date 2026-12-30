@@ -4,7 +4,7 @@
 
 A custom classic WordPress theme for **Ironridge Trucking & Rentals, a concept trucking and vehicle rental site**: a dark charcoal sticky header, steel-blue accents and squared geometry, with Poppins headings and Inter for body text. It is built to carry the site's own plugin and page-builder content, so it fires every standard WordPress hook, renders page content full width and supports WooCommerce.
 
-**Live site:** https://ironridge.42web.io. This theme lives in `themes/ironridge-forge/` of the site's repo, next to the site's own plugin code (see the [site README](../../README.md)). Theme slug `ironridge-forge`, version 1.0.2.
+**Live site:** https://ironridge.42web.io. This theme lives in `themes/ironridge-forge/` of the site's repo, next to the site's own plugin code (see the [site README](../../README.md)). Theme slug `ironridge-forge`, version 1.0.3.
 
 Built by Taje Thomas.
 

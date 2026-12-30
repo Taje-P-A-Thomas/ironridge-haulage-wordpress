@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IRONRIDGE_FORGE_VERSION', '1.0.2' );
+define( 'IRONRIDGE_FORGE_VERSION', '1.0.3' );
 
 if ( ! function_exists( 'ironridge_forge_setup' ) ) :
 	function ironridge_forge_setup() {

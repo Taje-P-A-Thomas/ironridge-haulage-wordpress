@@ -4,7 +4,7 @@ Theme URI: https://ironridge.42web.io
 Author: Taje Thomas
 Author URI: https://ironridge.42web.io
 Description: A bold, standards-compliant industrial theme for Ironridge Trucking & Rentals. Dark charcoal sticky header, steel-blue accents, squared geometry, Poppins / Inter type, dropdown menus, and full support for the Ironridge hub, WooCommerce and GenerateBlocks content.
-Version: 1.0.2
+Version: 1.0.3
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -234,7 +234,8 @@ img {
 	letter-spacing: 0.05em;
 }
 .irf-menu > li:last-child > a:hover {
-	background: var(--ir-steel-l);
+	/* Darker on hover keeps white text at 9:1 (the light steel was 3.5:1). */
+	background: var(--ir-steel-d);
 	color: #fff;
 }
 .irf-menu > li:last-child.menu-item-has-children > a::after {
