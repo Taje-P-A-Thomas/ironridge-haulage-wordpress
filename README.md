@@ -8,6 +8,14 @@ Custom WordPress code for **Ironridge Trucking & Rentals**, a haulage and vehicl
 
 Built by Taje Thomas.
 
+## Screenshots
+
+From the live site, January 2027.
+
+| | |
+| --- | --- |
+| ![Home: haulage and car rentals, with tracking](docs/screenshots/home.jpg)<br>Home: haulage and car rentals, with tracking | ![Rent a vehicle: SUVs, sedans and pickups with daily rates](docs/screenshots/rent-a-vehicle.jpg)<br>Rent a vehicle: SUVs, sedans and pickups with daily rates |
+
 ## Features
 
 - Instant haulage estimate by truck, distance and service, with the same price worked out again on the server
