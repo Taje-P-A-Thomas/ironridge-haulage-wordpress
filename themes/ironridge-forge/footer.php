@@ -74,7 +74,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="irf-footer-bottom irf-container">
-			<span>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> &middot; <?php esc_html_e( 'Built by Taje Thomas', 'ironridge-forge' ); ?></span>
+			<span>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> &middot; <?php esc_html_e( 'Designed and Developed by Tajé Pierre André Thomas', 'ironridge-forge' ); ?></span>
 		</div>
 	</footer>
 </div><!-- #page -->

@@ -6,7 +6,7 @@ Custom WordPress code for **Ironridge Trucking & Rentals**, a haulage and vehicl
 
 **Live site:** https://ironridge.42web.io
 
-Built by Taje Thomas.
+Designed and Developed by Tajé Pierre André Thomas.
 
 ## Screenshots
 
